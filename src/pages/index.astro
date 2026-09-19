@@ -1,17 +1,166 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+const allPosts = await getCollection('writing', ({ data }) => {
+  return !data.draft;
+});
+
+// Latest 3 articles
+const latestPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+function getBadgeClass(cat: string) {
+  switch (cat) {
+    case 'Research Notes': return 'badge-research';
+    case 'Science Explained': return 'badge-science';
+    case 'PhD Journey': return 'badge-phd';
+    default: return 'badge-personal';
+  }
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Saheed Kolawole — Academic Journal & Research Notes"
+  description="Personal academic journal of Saheed Kolawole. PhD Researcher studying teleost sperm motility, hypoosmotic activation, and fish reproductive biology at the University of South Bohemia."
+>
+  <div style="max-width: var(--max-width-text); margin: 0 auto;">
+    <!-- Hero / Intro -->
+    <section style="margin-bottom: 2.75rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-delicate);">
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+        <span class="badge badge-research">PhD Field Notes</span>
+        <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+          Vodňany, Czech Republic
+        </span>
+      </div>
+
+      <h1 style="font-size: 2.65rem; line-height: 1.18; margin-bottom: 1.15rem; letter-spacing: -0.02em;">
+        Saheed Kolawole
+      </h1>
+
+      <p style="font-size: 1.18rem; line-height: 1.6; color: var(--text-primary); margin-bottom: 1rem; font-family: var(--font-serif); font-style: italic;">
+        Doctoral researcher investigating the biophysics of teleost gametes, sperm motility kinematics, and osmotic regulation in freshwater fertilization.
+      </p>
+
+      <p style="font-size: 1.02rem; line-height: 1.65; color: var(--text-secondary); margin-bottom: 1.25rem;">
+        Based at the <a href="https://www.frov.jcu.cz/en" target="_blank" rel="noopener noreferrer">Laboratory of Reproductive Physiology</a> in the Faculty of Fisheries and Protection of Waters (FFPW), University of South Bohemia in České Budějovice. 
+      </p>
+
+      <!-- Quick profile links -->
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; font-family: var(--font-mono); font-size: 0.82rem;">
+        <a href="mailto:skolawole@frov.jcu.cz" style="display: inline-flex; align-items: center; gap: 0.3rem;">
+          ✉ skolawole@frov.jcu.cz
+        </a>
+        <span style="color: var(--border-medium);">·</span>
+        <a href="https://www.researchgate.net/profile/Saheed-Kolawole" target="_blank" rel="noopener noreferrer">
+          ResearchGate
+        </a>
+        <span style="color: var(--border-medium);">·</span>
+        <a href="https://www.linkedin.com/in/saheedkolawole/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <span style="color: var(--border-medium);">·</span>
+        <a href="https://x.com/temabef" target="_blank" rel="noopener noreferrer">
+          X / @temabef
+        </a>
+      </div>
+    </section>
+
+    <!-- Currently Section -->
+    <section class="currently-card" style="margin-bottom: 3rem;">
+      <div class="currently-label">
+        <span class="currently-pulse"></span> Currently · September 2026
+      </div>
+      <p style="font-size: 0.94rem; line-height: 1.55; color: var(--text-secondary); margin-bottom: 0;">
+        Conducting high-speed video capture assays of teleost sperm flagellar waveforms under varying osmotic gradients; analyzing curvilinear trajectory data using CASA algorithms; preparing literature notes on European bitterling reproduction.
+      </p>
+    </section>
+
+    <!-- Research Interests Overview -->
+    <section style="margin-bottom: 3.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem;">
+        <h2 style="margin-top: 0; font-size: 1.5rem; border-bottom: none; padding-bottom: 0;">
+          Research Focus
+        </h2>
+        <a href="/research" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-primary);">
+          Full Overview →
+        </a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1.2rem;">
+          <h3 style="margin-top: 0; font-size: 1.15rem; margin-bottom: 0.35rem;">
+            Sperm Motility Kinematics & Hypoosmotic Shock
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+            Unraveling how the violent osmotic transition from testicular seminal plasma (~300 mOsm/kg) to ambient freshwater (&lt;20 mOsm/kg) triggers rapid flagellar activation, ion fluxes, and subsequent membrane disruption within 60 seconds.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1.2rem;">
+          <h3 style="margin-top: 0; font-size: 1.15rem; margin-bottom: 0.35rem;">
+            Host-Symbiont Reproduction: European Bitterling
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+            Investigating gamete longevity, chemical signaling, and fertilization dynamics of <em>Rhodeus amarus</em> inside the gill chambers of living freshwater unionid mussels.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1.2rem;">
+          <h3 style="margin-top: 0; font-size: 1.15rem; margin-bottom: 0.35rem;">
+            Aquaculture Physiology & Gamete Management
+          </h3>
+          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0;">
+            Designing non-activating extenders, cryoprotectant formulations, and diagnostic metrics to optimize artificial reproduction protocols in freshwater aquaculture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Articles -->
+    <section style="margin-bottom: 3rem;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem;">
+        <h2 style="margin-top: 0; font-size: 1.5rem; border-bottom: none; padding-bottom: 0;">
+          Recent Field Notes & Writing
+        </h2>
+        <a href="/writing" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-primary);">
+          View Archive ({allPosts.length}) →
+        </a>
+      </div>
+
+      <div class="articles-list">
+        {latestPosts.map((post) => {
+          const dateStr = new Intl.DateTimeFormat('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          }).format(post.data.pubDate);
+
+          return (
+            <article class="article-entry">
+              <div class="article-meta">
+                <span class={`badge ${getBadgeClass(post.data.category)}`}>
+                  {post.data.category}
+                </span>
+                <span>{dateStr}</span>
+                <span>·</span>
+                <span>{post.data.readingTime}</span>
+              </div>
+
+              <h3 style="margin: 0.25rem 0 0.4rem; font-size: 1.25rem;">
+                <a href={`/writing/${post.id}`} class="article-title-link">
+                  {post.data.title}
+                </a>
+              </h3>
+
+              <p class="article-snippet" style="margin-bottom: 0;">
+                {post.data.description}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

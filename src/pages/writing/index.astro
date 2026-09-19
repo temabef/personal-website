@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allPosts = await getCollection('writing', ({ data }) => {
+  return !data.draft;
+});
+
+// Sort descending by date
+const posts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['All', 'Research Notes', 'Science Explained', 'PhD Journey', 'Personal Notes'];
+
+function getBadgeClass(cat: string) {
+  switch (cat) {
+    case 'Research Notes': return 'badge-research';
+    case 'Science Explained': return 'badge-science';
+    case 'PhD Journey': return 'badge-phd';
+    default: return 'badge-personal';
+  }
+}
+---
+
+<BaseLayout
+  title="Writing & Field Notes — Saheed Kolawole"
+  description="Archive of research notes, biology breakdowns, reflections on teleost sperm physiology, and doctoral milestones."
+>
+  <div style="max-width: var(--max-width-text); margin: 0 auto;">
+    <header style="margin-bottom: 2rem;">
+      <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Writing & Field Notes</h1>
+      <p style="font-size: 1.05rem; color: var(--text-secondary);">
+        An open archive of research thoughts, literature reviews, accessible biology explainers, and notes from my doctoral journey in teleost reproductive physiology.
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-filters" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-delicate);">
+        {categories.map((cat, idx) => (
+          <button
+            class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+            data-category={cat}
+            type="button"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div class="articles-list" id="articles-container">
+      {posts.map((post) => {
+        const dateStr = new Intl.DateTimeFormat('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        }).format(post.data.pubDate);
+
+        return (
+          <article class="article-entry" data-category={post.data.category}>
+            <div class="article-meta">
+              <span class={`badge ${getBadgeClass(post.data.category)}`}>
+                {post.data.category}
+              </span>
+              <span>{dateStr}</span>
+              <span>·</span>
+              <span>{post.data.readingTime}</span>
+            </div>
+
+            <h2 style="border-bottom: none; margin: 0.35rem 0 0.5rem; padding: 0;">
+              <a href={`/writing/${post.id}`} class="article-title-link">
+                {post.data.title}
+              </a>
+            </h2>
+
+            <p class="article-snippet" style="margin-bottom: 0;">
+              {post.data.description}
+            </p>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Editorial note at bottom of archive -->
+    <div class="notebook-callout" style="margin-top: 3.5rem;">
+      <div class="notebook-callout-title">
+        <span>ℹ</span> Note on Scientific Content
+      </div>
+      <p style="font-size: 0.88rem; margin-bottom: 0; color: var(--text-secondary);">
+        Articles published in this archive focus exclusively on published peer-reviewed findings, established physiological mechanisms, and methodological commentary. Confidential or ongoing experimental project results are never disclosed here prior to formal publication.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-delicate);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .filter-btn.active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+</style>
+
+<script is:inline>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const articles = document.querySelectorAll('.article-entry');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-category');
+      
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      articles.forEach((article) => {
+        const cat = article.getAttribute('data-category');
+        if (selected === 'All' || cat === selected) {
+          article.style.display = 'block';
+        } else {
+          article.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

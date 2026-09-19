@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  articleDate?: Date;
+}
+
+const {
+  title = "Saheed Kolawole — Academic Journal & Research Notes",
+  description = "PhD Researcher in Fish Reproductive Physiology at the University of South Bohemia. Field notes, scientific explanations, and reflections on teleost gamete biology.",
+  image = "/og-image.png",
+  articleDate,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://saheedkolawole.me');
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Saheed Kolawole" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={articleDate ? "article" : "website"} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:site" content="@temabef" />
+    <meta property="twitter:creator" content="@temabef" />
+
+    <!-- Theme initialization to prevent flash -->
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      })();
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-container">
+        <div class="header-inner">
+          <a href="/" class="site-brand" id="brand-link">
+            <span class="site-title">Saheed Kolawole</span>
+            <span class="site-tagline">PhD Researcher · Teleost Reproductive Physiology</span>
+          </a>
+
+          <nav class="site-nav" aria-label="Main Navigation">
+            <a href="/" class={`nav-link ${pathname === '/' ? 'active' : ''}`} id="nav-home">Home</a>
+            <a href="/writing" class={`nav-link ${pathname.startsWith('/writing') ? 'active' : ''}`} id="nav-writing">Writing</a>
+            <a href="/research" class={`nav-link ${pathname.startsWith('/research') ? 'active' : ''}`} id="nav-research">Research</a>
+            <a href="/about" class={`nav-link ${pathname.startsWith('/about') ? 'active' : ''}`} id="nav-about">About</a>
+            
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme" type="button">
+              <span id="theme-icon" aria-hidden="true">◐</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="site-container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-container">
+        <div class="footer-inner">
+          <div>
+            <p style="margin-bottom: 0.25rem; font-weight: 500; color: var(--text-secondary);">
+              Saheed Kolawole · Laboratory of Reproductive Physiology
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.78rem; color: var(--text-muted);">
+              Faculty of Fisheries and Protection of Waters (FFPW) · University of South Bohemia
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <a href="mailto:skolawole@frov.jcu.cz" target="_blank" rel="noopener noreferrer">Email</a>
+            <a href="https://www.linkedin.com/in/saheedkolawole/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.researchgate.net/profile/Saheed-Kolawole" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <a href="https://x.com/temabef" target="_blank" rel="noopener noreferrer">X (@temabef)</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          if (next === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+          localStorage.setItem('theme', next);
+        });
+      }
+    </script>
+  </body>
+</html>

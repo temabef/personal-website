@@ -1,0 +1,103 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: 'Research Notes' | 'Science Explained' | 'PhD Journey' | 'Personal Notes';
+  readingTime?: string;
+  references?: string[];
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  category,
+  readingTime = '5 min read',
+  references = [],
+} = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(pubDate);
+
+const badgeClass =
+  category === 'Research Notes'
+    ? 'badge-research'
+    : category === 'Science Explained'
+    ? 'badge-science'
+    : category === 'PhD Journey'
+    ? 'badge-phd'
+    : 'badge-personal';
+---
+
+<BaseLayout title={`${title} — Saheed Kolawole`} description={description} articleDate={pubDate}>
+  <article class="prose" style="padding-top: 0.5rem;">
+    <!-- Back to Writing navigation -->
+    <div style="margin-bottom: 2rem;">
+      <a href="/writing" style="font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.35rem;">
+        <span>←</span> <span>All Writing</span>
+      </a>
+    </div>
+
+    <!-- Article Header -->
+    <header style="margin-bottom: 2.25rem; border-bottom: 1px solid var(--border-delicate); padding-bottom: 1.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+        <span class={`badge ${badgeClass}`}>{category}</span>
+        <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+          {formattedDate}
+        </span>
+        <span style="color: var(--border-medium);">·</span>
+        <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+          {readingTime}
+        </span>
+      </div>
+
+      <h1 style="font-size: 2.35rem; line-height: 1.2; margin-bottom: 0.85rem;">
+        {title}
+      </h1>
+
+      <p style="font-size: 1.15rem; line-height: 1.55; color: var(--text-secondary); margin-bottom: 0;">
+        {description}
+      </p>
+    </header>
+
+    <!-- Post Body -->
+    <div class="article-content">
+      <slot />
+    </div>
+
+    <!-- References & Citations -->
+    {references && references.length > 0 && (
+      <section class="references-section">
+        <h3>References & Cited Literature</h3>
+        <ol class="references-list">
+          {references.map((ref) => (
+            <li set:html={ref} />
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Academic Citation Recommendation -->
+    <div class="notebook-callout" style="margin-top: 2.5rem;">
+      <div class="notebook-callout-title">
+        <span>✎</span> Cite this entry
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0; word-break: break-all;">
+        Kolawole, S. ({pubDate.getFullYear()}). "{title}". <em>Saheed Kolawole: Academic Journal & Field Notes</em>. https://saheedkolawole.me/writing/{Astro.params.slug}
+      </p>
+    </div>
+
+    <!-- Back to Writing Bottom Link -->
+    <div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-delicate); text-align: center;">
+      <a href="/writing" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-primary);">
+        ← Return to all articles
+      </a>
+    </div>
+  </article>
+</BaseLayout>

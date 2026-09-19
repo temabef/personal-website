@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Research & Questions — Saheed Kolawole"
+  description="Overview of research questions in teleost reproductive physiology, sperm motility kinematics, osmotic regulation, and freshwater fertilization."
+>
+  <div style="max-width: var(--max-width-text); margin: 0 auto;">
+    <header style="margin-bottom: 2.25rem;">
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+        <span class="badge badge-research">Research Overview</span>
+      </div>
+      <h1 style="font-size: 2.35rem; margin-bottom: 0.75rem;">Investigating Teleost Reproductive Physiology</h1>
+      <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.6;">
+        Exploring how freshwater fishes manage the bioenergetic, osmotic, and mechanical hurdles of external fertilization.
+      </p>
+    </header>
+
+    <!-- Lab Banner / Affiliation card -->
+    <div class="currently-card" style="margin-bottom: 2.5rem;">
+      <div class="currently-label">
+        <span class="currently-pulse"></span> Primary Laboratory
+      </div>
+      <p style="font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--text-primary); font-weight: 600;">
+        Laboratory of Reproductive Physiology (LRP)
+      </p>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0;">
+        Faculty of Fisheries and Protection of Waters (FFPW) · University of South Bohemia in České Budějovice, Vodňany, Czech Republic
+      </p>
+    </div>
+
+    <!-- Core Research Themes -->
+    <section class="prose" style="margin-bottom: 3rem;">
+      <h2>Broad Research Domain</h2>
+      <p>
+        In teleost fishes—the most diverse group of vertebrates on Earth—fertilization is an event of breathtaking speed and ecological fragility. Unlike internal fertilizers whose spermatozoa operate within protected, homoeostatic female tracts, freshwater fish release their gametes directly into ambient water.
+      </p>
+      <p>
+        My research focuses on understanding the physiological, osmotic, and cellular mechanisms that dictate gamete activation, motility duration, and fertilizing capability in teleosts.
+      </p>
+
+      <h2>Key Research Questions</h2>
+
+      <h3>1. The Osmotic Trigger & Ionic Signaling</h3>
+      <p>
+        How does extreme hypoosmotic shock translate into axonemal motility? Freshwater teleost sperm are held in stasis within seminal plasma (~300 mOsm/kg) and activated in milliseconds upon contact with water (&lt;20 mOsm/kg). We investigate the ion channel dynamics—specifically calcium (Ca<sup>2+</sup>) influx and potassium (K<sup>+</sup>) efflux—that ignite flagellar beating and subsequent membrane curling.
+      </p>
+
+      <h3>2. The Bioenergetic Sprint</h3>
+      <p>
+        Freshwater fish spermatozoa are strictly limited in their energy reserves. With only a few mitochondria situated in a minute midpiece, ATP stores fall by over 80% within 15–30 seconds. We study how mitochondrial functionality, intracellular enzyme cascades, and environmental temperatures govern this finite burst of propulsion.
+      </p>
+
+      <h3>3. European Bitterling (<em>Rhodeus amarus</em>) Reproductive Biology</h3>
+      <p>
+        The European bitterling represents one of the most fascinating host-symbiont reproductive systems in temperate freshwater rivers. Females deposit eggs into the gill chambers of living unionid freshwater mussels using a long ovipositor, and males release sperm into the mussel’s inhalant siphon. 
+      </p>
+      <p>
+        This microenvironment poses unique physiological questions: How do sperm cells survive within the respiratory water current of an active mussel? How do chemical cues from the mussel or ovarian fluid alter sperm longevity and directionality?
+      </p>
+
+      <h3>4. Gamete Quality & Environmental Sensitivity</h3>
+      <p>
+        Because fish spermatozoa are completely naked and unbuffered during their swimming phase, they serve as exquisite bio-indicators of aquatic health. Changes in water temperature, heavy metal concentrations, pesticides, and emergent endocrine disruptors can dramatically compress an already brief motility window.
+      </p>
+
+      <h2>Methodological Toolkit</h2>
+      <p>
+        Our daily laboratory work bridges traditional reproductive physiology with computational kinematic tracking:
+      </p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem;">
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1rem;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.35rem;">High-Speed CASA</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0;">
+            Computer-Assisted Sperm Analysis using high-frame-rate cameras (100–250 fps) to extract curvilinear velocity ($VCL$), straight-line velocity ($VSL$), and flagellar beat frequencies.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1rem;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.35rem;">Osmometry & Extenders</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0;">
+            Formulation and fine-tuning of specialized non-activating and activating extenders using freeze-point osmometers and precision pH titration.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1rem;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.35rem;">Microscopy</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0;">
+            Phase-contrast, differential interference contrast (DIC), and fluorescence microscopy for membrane integrity (viability stains) and mitochondrial potential assays.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-delicate); border-radius: var(--radius-md); padding: 1rem;">
+          <h4 style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.35rem;">Cryopreservation</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0;">
+            Investigating cryoprotectant permeation, controlled-rate cooling curves, and post-thaw recovery for genetic conservation and aquaculture protocols.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compliance callout -->
+      <div class="notebook-callout">
+        <div class="notebook-callout-title">
+          <span>🛡</span> Academic Disclosure & Confidentiality Notice
+        </div>
+        <p style="font-size: 0.85rem; margin-bottom: 0; color: var(--text-secondary);">
+          The summaries above describe general research questions, established methodologies, and scientific interests. Specific ongoing experimental datasets, proprietary extender formulations, and manuscripts under peer review are purposefully omitted until their formal publication.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
