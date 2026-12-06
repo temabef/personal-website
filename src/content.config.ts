@@ -20,4 +20,18 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { writing };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    status: z.enum(['Idea', 'In progress', 'Writing up', 'Under review', 'Published', 'Done']),
+    kind: z.enum(['PhD', 'Side project']),
+    started: z.coerce.date(),
+    order: z.number().default(100),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).optional().default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { writing, projects };

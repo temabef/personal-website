@@ -29,7 +29,7 @@ A PhD is not simply an accumulation of experiments; it is a transformation in ho
 Specialized scientific literature is often dense, impenetrable, and locked behind technical jargon. Yet the fundamental questions we investigate—how life initiates in fresh water, how sperm cells navigate extreme osmotic shock, how environmental changes impact aquatic fertility—are inherently fascinating. I want this journal to offer lucid, accurate explanations that any curious mind or undergraduate student can enjoy.
 
 ### 3. A Permanent Home Independent of Institutional Affiliations
-Researchers move between institutes, funding cycles, and laboratory appointments. Institutional web pages expire or change formats without warning. Having a clean, self-directed home at **saheedkolawole.me** ensures continuity of communication, independent of where my research trajectory leads.
+Researchers move between institutes, funding cycles, and laboratory appointments. Institutional web pages expire or change formats without warning. Having a clean, self-directed home at **saheedkolawole.dev** ensures continuity of communication, independent of where my research trajectory leads.
 
 ---
 

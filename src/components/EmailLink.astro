@@ -1,0 +1,15 @@
+---
+// Spam-resistant email link: the address never appears in the HTML.
+// It is assembled in the browser from reversed parts when the page loads.
+interface Props { label?: string; class?: string; style?: string; }
+const { label = 'Email', class: cls = '', style = '' } = Astro.props;
+---
+<a href="#contact" class={`js-email ${cls}`} style={style} data-u="elowaloks" data-d="zc.ucj.vorf" rel="nofollow">{label}</a>
+<script is:inline>
+  document.querySelectorAll('a.js-email').forEach(function (a) {
+    if (a.dataset.ready) return;
+    var r = function (s) { return s.split('').reverse().join(''); };
+    a.href = 'mailto:' + r(a.dataset.u) + '@' + r(a.dataset.d);
+    a.dataset.ready = '1';
+  });
+</script>

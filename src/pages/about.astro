@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailLink from '../components/EmailLink.astro';
 ---
 
 <BaseLayout
@@ -21,10 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <!-- Profile Header / Bio Card -->
       <div style="display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 2.5rem; flex-wrap: wrap;">
         <!-- Field Note Stamp / Avatar -->
-        <div style="width: 130px; height: 130px; border-radius: var(--radius-md); border: 2px dashed var(--border-medium); background-color: var(--bg-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.75rem; flex-shrink: 0;">
-          <span style="font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--accent-primary);">SK</span>
-          <span style="font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-top: 4px;">LRP · FFPW</span>
-        </div>
+        <img src="/images/profile.webp" alt="Illustrated portrait of Saheed Kolawole" class="hero-photo" width="140" height="140" style="flex-shrink: 0; width: 140px; height: 140px;" />
 
         <div style="flex: 1; min-width: 260px;">
           <p style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 0.75rem;">
@@ -82,22 +80,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               Laboratory of Reproductive Physiology (LRP)
             </td>
           </tr>
-          <tr style="border-bottom: 1px solid var(--border-delicate);">
-            <td style="padding: 0.5rem 0; font-weight: 600; border: none;">Address</td>
-            <td style="padding: 0.5rem 0; border: none; color: var(--text-secondary);">
-              Zátiší 728/II, 389 25 Vodňany, Czech Republic
-            </td>
-          </tr>
-          <tr style="border-bottom: 1px solid var(--border-delicate);">
-            <td style="padding: 0.5rem 0; font-weight: 600; border: none;">Institutional Email</td>
-            <td style="padding: 0.5rem 0; border: none;">
-              <a href="mailto:skolawole@frov.jcu.cz">skolawole@frov.jcu.cz</a>
-            </td>
-          </tr>
           <tr>
-            <td style="padding: 0.5rem 0; font-weight: 600; border: none;">Telephone</td>
-            <td style="padding: 0.5rem 0; border: none; color: var(--text-secondary);">
-              +420 723 135 157
+            <td style="padding: 0.5rem 0; font-weight: 600; border: none;">Email</td>
+            <td style="padding: 0.5rem 0; border: none;">
+              <EmailLink label="Send me an email" />
             </td>
           </tr>
         </table>

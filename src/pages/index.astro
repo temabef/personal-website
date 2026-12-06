@@ -1,6 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailLink from '../components/EmailLink.astro';
+import fs from 'node:fs';
+
+// Drop a photo at public/images/profile.webp and it appears automatically.
+const hasPhoto = fs.existsSync('./public/images/profile.webp');
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
 
 const allPosts = await getCollection('writing', ({ data }) => {
   return !data.draft;
@@ -28,56 +37,80 @@ function getBadgeClass(cat: string) {
   <div style="max-width: var(--max-width-text); margin: 0 auto;">
     <!-- Hero / Intro -->
     <section style="margin-bottom: 2.75rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-delicate);">
-      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
-        <span class="badge badge-research">PhD Field Notes</span>
-        <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
-          Vodňany, Czech Republic
-        </span>
+      <div class="hero-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+            <span class="badge badge-research">PhD Field Notes</span>
+            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+              Vodňany, Czech Republic
+            </span>
+          </div>
+
+          <h1 style="font-size: 2.65rem; line-height: 1.18; margin-bottom: 1.15rem; letter-spacing: -0.02em;">
+            Saheed Kolawole
+          </h1>
+
+          <p style="font-size: 1.2rem; line-height: 1.6; color: var(--text-primary); margin-bottom: 1rem; font-family: var(--font-serif);">
+            I study how fish sperm switch on the moment they hit water, and I build tools and ideas around fish reproduction and aquaculture.
+          </p>
+
+          <p style="font-size: 1.02rem; line-height: 1.65; color: var(--text-secondary); margin-bottom: 1.25rem;">
+            PhD researcher at the <a href="https://www.frov.jcu.cz/en" target="_blank" rel="noopener noreferrer">Faculty of Fisheries and Protection of Waters</a>, University of South Bohemia. This site is my open notebook: what I'm learning, what I'm building, and how the PhD is really going.
+          </p>
+        </div>
+
+        {hasPhoto
+          ? <img src="/images/profile.webp" alt="Illustrated portrait of Saheed Kolawole" class="hero-photo" width="170" height="170" />
+          : <div class="hero-photo hero-initials" aria-hidden="true">SK</div>}
       </div>
-
-      <h1 style="font-size: 2.65rem; line-height: 1.18; margin-bottom: 1.15rem; letter-spacing: -0.02em;">
-        Saheed Kolawole
-      </h1>
-
-      <p style="font-size: 1.18rem; line-height: 1.6; color: var(--text-primary); margin-bottom: 1rem; font-family: var(--font-serif); font-style: italic;">
-        Doctoral researcher investigating the biophysics of teleost gametes, sperm motility kinematics, and osmotic regulation in freshwater fertilization.
-      </p>
-
-      <p style="font-size: 1.02rem; line-height: 1.65; color: var(--text-secondary); margin-bottom: 1.25rem;">
-        Based at the <a href="https://www.frov.jcu.cz/en" target="_blank" rel="noopener noreferrer">Laboratory of Reproductive Physiology</a> in the Faculty of Fisheries and Protection of Waters (FFPW), University of South Bohemia in České Budějovice. 
-      </p>
 
       <!-- Quick profile links -->
       <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; font-family: var(--font-mono); font-size: 0.82rem;">
-        <a href="mailto:skolawole@frov.jcu.cz" style="display: inline-flex; align-items: center; gap: 0.3rem;">
-          ✉ skolawole@frov.jcu.cz
-        </a>
+        <EmailLink label="✉ Email me" />
         <span style="color: var(--border-medium);">·</span>
-        <a href="https://www.researchgate.net/profile/Saheed-Kolawole" target="_blank" rel="noopener noreferrer">
-          ResearchGate
-        </a>
+        <a href="https://www.researchgate.net/profile/Saheed-Kolawole" target="_blank" rel="noopener noreferrer">ResearchGate</a>
         <span style="color: var(--border-medium);">·</span>
-        <a href="https://www.linkedin.com/in/saheedkolawole/" target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
+        <a href="https://www.linkedin.com/in/saheedkolawole/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span style="color: var(--border-medium);">·</span>
-        <a href="https://x.com/temabef" target="_blank" rel="noopener noreferrer">
-          X / @temabef
-        </a>
+        <a href="https://x.com/temabef" target="_blank" rel="noopener noreferrer">X / @temabef</a>
       </div>
     </section>
 
     <!-- Currently Section -->
     <section class="currently-card" style="margin-bottom: 3rem;">
       <div class="currently-label">
-        <span class="currently-pulse"></span> Currently · September 2026
+        <span class="currently-pulse"></span> Currently · December 2026
       </div>
       <p style="font-size: 0.94rem; line-height: 1.55; color: var(--text-secondary); margin-bottom: 0;">
-        Conducting high-speed video capture assays of teleost sperm flagellar waveforms under varying osmotic gradients; analyzing curvilinear trajectory data using CASA algorithms; preparing literature notes on European bitterling reproduction.
+        Analysing high-speed videos of fish sperm, working through a meta-analysis on offspring from frozen sperm, writing my first individual research grant, and getting a trout sperm paper out the door.
       </p>
     </section>
 
-    <!-- Research Interests Overview -->
+    <!-- Projects -->
+    <section style="margin-bottom: 3.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem;">
+        <h2 style="margin-top: 0; font-size: 1.5rem; border-bottom: none; padding-bottom: 0;">
+          What I'm Building
+        </h2>
+        <a href="/projects" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-primary);">
+          All Projects →
+        </a>
+      </div>
+      <div class="project-grid">
+        {projects.map((p) => (
+          <a href={`/projects/${p.id}`} class="project-card">
+            <div class="project-meta">
+              <span class={`project-status status-${p.data.status.toLowerCase().replace(/\s+/g, '-')}`}>{p.data.status}</span>
+              <span>{p.data.kind}</span>
+            </div>
+            <h3 class="project-title">{p.data.title}</h3>
+            <p class="project-summary">{p.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+<!-- Research Interests Overview -->
     <section style="margin-bottom: 3.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem;">
         <h2 style="margin-top: 0; font-size: 1.5rem; border-bottom: none; padding-bottom: 0;">
