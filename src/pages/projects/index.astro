@@ -10,22 +10,24 @@ const statusClass = (s: string) => 'status-' + s.toLowerCase().replace(/\s+/g, '
 
 <BaseLayout
   title="Projects — Saheed Kolawole"
-  description="Things Saheed Kolawole is building and studying: PhD research projects on fish sperm and reproduction, and side projects in aquaculture."
+  description="Things Saheed Kolawole is building and studying: PhD research projects on fish sperm and reproduction, hackathon prototypes, and side projects in aquaculture."
 >
   <div style="max-width: var(--max-width-text); margin: 0 auto;">
     <header style="margin-bottom: 2.25rem;">
       <span class="badge badge-research">Lab bench</span>
       <h1 style="font-size: 2.35rem; margin: 0.8rem 0 0.75rem;">Projects</h1>
       <p style="font-size: 1.05rem; color: var(--text-secondary);">
-        What I'm building and studying, from PhD research to side projects in aquaculture. Each one has its own page, and I'll keep updating them as they move along.
+        What I'm building and studying, from PhD research to hackathons and side projects in aquaculture. Each one has its own page, and I'll keep updating them as they move along.
       </p>
     </header>
 
     <div class="project-grid">
       {projects.map((p) => (
-        <a href={`/projects/${p.id}`} class="project-card">
+        <a href={`/projects/${p.id}`} class={`project-card ${p.data.award ? 'project-card-award' : ''}`}>
           <div class="project-meta">
-            <span class={`project-status ${statusClass(p.data.status)}`}>{p.data.status}</span>
+            {p.data.award
+              ? <span class="project-status status-award">{p.data.award}</span>
+              : <span class={`project-status ${statusClass(p.data.status)}`}>{p.data.status}</span>}
             <span>{p.data.kind}</span>
           </div>
           <h2 class="project-title">{p.data.title}</h2>

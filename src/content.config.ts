@@ -26,7 +26,9 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     status: z.enum(['Idea', 'In progress', 'Writing up', 'Under review', 'Published', 'Done']),
-    kind: z.enum(['PhD', 'Side project']),
+    kind: z.enum(['PhD', 'Side project', 'Hackathon']),
+    // Shown in place of the status; the card also spans the full grid width.
+    award: z.string().optional(),
     started: z.coerce.date(),
     order: z.number().default(100),
     links: z.array(z.object({ label: z.string(), url: z.string() })).optional().default([]),

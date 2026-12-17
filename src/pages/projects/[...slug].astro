@@ -17,10 +17,12 @@ const started = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long
   <article style="max-width: var(--max-width-text); margin: 0 auto;">
     <a href="/projects" style="font-family: var(--font-mono); font-size: 0.82rem;">← All projects</a>
     <div class="project-meta" style="margin-top: 1.5rem;">
-      <span class={`project-status ${statusClass}`}>{project.data.status}</span>
+      {project.data.award
+        ? <span class="project-status status-award">{project.data.award}</span>
+        : <span class={`project-status ${statusClass}`}>{project.data.status}</span>}
       <span>{project.data.kind}</span>
       <span>·</span>
-      <span>Started {started}</span>
+      <span>{project.data.kind === 'Hackathon' ? started : `Started ${started}`}</span>
     </div>
     <h1 style="font-size: 2.2rem; margin: 0.6rem 0 0.9rem; line-height: 1.2;">{project.data.title}</h1>
     <p style="font-size: 1.12rem; font-family: var(--font-serif); font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;">
