@@ -727,3 +727,6 @@ main {
 }
 .status-writing-up { background: #FEF3C7; border-color: #FDE68A; color: #92400E; }
 [data-theme="dark"] .status-writing-up { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.35); color: #FCD34D; }
+.project-body figure { margin: 1.75rem 0; }
+.project-body figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-delicate); }
+.project-body figcaption { margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
