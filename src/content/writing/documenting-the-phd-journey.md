@@ -37,7 +37,6 @@ Researchers move between institutes, funding cycles, and laboratory appointments
 
 Maintaining an open academic notebook during an active doctorate demands strict standards:
 
-> [!IMPORTANT]
 > **Safety & Integrity Standard**:
 > 1. **No Unpublished Experimental Data**: This journal will never preempt peer review, disclose confidential ongoing trials, or publish proprietary project findings.
 > 2. **Literature-First Foundation**: Scientific explanations will be grounded in established, peer-reviewed literature with explicit bibliographic citations.

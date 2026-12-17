@@ -7,10 +7,10 @@ readingTime: "6 min read"
 draft: false
 featured: true
 references:
-  - "Cosson, J. (2004). The motility of fish spermatozoa: a review. *Aquaculture International*, 12(1), 73-102."
+  - "Cosson, J. (2004). The ionic and osmotic factors controlling motility of fish spermatozoa. *Aquaculture International*, 12, 69-85."
   - "Alavi, S. M. H., & Cosson, J. (2006). Sperm motility in fishes. II. Effects of ions and osmolality: a review. *Cell Biology International*, 30(1), 1-14."
   - "Bobe, J., & Labbé, C. (2010). Egg and sperm quality in fish. *General and Comparative Endocrinology*, 165(3), 535-548."
-  - "Kowalski, R. K., & Cejko, B. I. (2019). Impairment of fish semen quality by environmental pollutants: a review. *Aquaculture*, 500, 207-219."
+  - "Kowalski, R. K., & Cejko, B. I. (2019). Sperm quality in fish: Determinants and affecting factors. *Theriogenology*, 135, 94-108."
 ---
 
 In human and mammalian biology, spermatozoa can swim through the female reproductive tract for hours or even days. In freshwater teleost fishes (the vast majority of bony freshwater fish), fertilization is an external, breathtakingly rapid event: upon contact with fresh water, sperm cells have only **30 to 120 seconds** before their motility ceases forever.
@@ -25,7 +25,7 @@ To understand this, we must examine the physical and biochemical trap that fresh
 
 Inside the seminal plasma within the testes, fish spermatozoa are completely quiescent (immotile). They do not swim; they conserve every molecule of adenosine triphosphate (ATP). 
 
-In freshwater species, this quiescence is maintained primarily by **high osmolality** (typically around 280–320 mOsm/kg, roughly isotonic to blood plasma) and, in salmonids and certain cyprinids, high external concentrations of potassium ($K^+$).
+In freshwater species, this quiescence is maintained primarily by **high osmolality** (typically around 280–320 mOsm/kg, roughly isotonic to blood plasma) and, in salmonids and certain cyprinids, high external concentrations of potassium (K⁺).
 
 As long as the sperm cell remains in this balanced osmotic environment, its flagellum remains locked.
 
@@ -42,12 +42,11 @@ When the male spawns, milt is released directly into ambient lake or river water
 
 This immediate drop in external osmolality causes a massive trans-membrane influx of water:
 
-1. **Membrane Depolarization & Ion Cascades**: The sudden dilution of external ions triggers stretch-activated ion channels and voltage-gated calcium ($Ca^{2+}$) channels. Intracellular calcium surges into the axoneme.
+1. **Membrane Depolarization & Ion Cascades**: The sudden dilution of external ions triggers stretch-activated ion channels and voltage-gated calcium (Ca²⁺) channels. Intracellular calcium surges into the axoneme.
 2. **Axonemal Activation**: The dynein arms bridging the microtubule doublets in the flagellum immediately begin hydrolyzing ATP at an extraordinarily high rate. The flagellum beats frantically, often exceeding 50 to 70 Hz.
-3. **Explosive Forward Velocity**: For the first 10 to 20 seconds, the sperm achieves its maximum curvilinear velocity ($VCL$), propelling itself toward the micropyle—the single microscopic entrance hole on the surface of the fish egg.
+3. **Explosive Forward Velocity**: For the first 10 to 20 seconds, the sperm achieves its maximum curvilinear velocity (VCL), propelling itself toward the micropyle—the single microscopic entrance hole on the surface of the fish egg.
 
-> [!NOTE]
-> **Published Evidence**: Unlike mammals whose sperm are activated by capacitation factors and bicarbonate in female fluids, freshwater teleost sperm are activated purely by the physical drop in surrounding osmotic pressure.
+> **Published Evidence**: Unlike mammals whose sperm are activated by capacitation factors and bicarbonate in female fluids, the sperm of carp and many other freshwater teleosts are activated mainly by the drop in surrounding osmotic pressure. Salmonids such as trout are different: there, the main trigger is the drop in external potassium (K⁺) when milt is diluted in water.
 
 ---
 
@@ -87,7 +86,7 @@ Why would natural selection favor a reproductive cell that self-destructs within
 
 The answer lies in **synchrony and egg architecture**. 
 
-In external spawners, the female releases eggs simultaneously with the male’s release of milt. In freshwater, the egg faces its own osmotic challenge: contact with water causes the micropyle (the sperm entry portal) to swell shut in what is called the cortical reaction, hardening the chorion within minutes to protect the embryo.
+In external spawners, the female releases eggs simultaneously with the male’s release of milt. In freshwater, the egg faces its own osmotic challenge: contact with water activates it. In the cortical reaction that follows, the egg releases the contents of its cortical alveoli beneath the chorion, which lifts away and hardens. The micropyle (the sperm entry portal) closes within minutes.
 
 Therefore, evolution had no reason to select for marathon runners. The system is engineered as an explosive **sprint**:
 * Millions of cells activated in unison.

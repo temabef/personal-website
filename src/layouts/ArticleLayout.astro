@@ -19,6 +19,9 @@ const {
   references = [],
 } = Astro.props;
 
+// References are plain strings in frontmatter; turn *Journal Name* into italics.
+const formatReference = (ref: string) => ref.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
 const formattedDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'long',
@@ -77,7 +80,7 @@ const badgeClass =
         <h3>References & Cited Literature</h3>
         <ol class="references-list">
           {references.map((ref) => (
-            <li set:html={ref} />
+            <li set:html={formatReference(ref)} />
           ))}
         </ol>
       </section>
